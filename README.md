@@ -1,4 +1,4 @@
-# Physics-Conditioned Video Diffusion for Fusion Capsule Polishing — project page
+# Physics-Conditioned Video Diffusion for Fusion Capsule Polishing: project page
 
 Project page for the NeurIPS 2026 paper *Physics-Conditioned Video Diffusion with
 Kinematic Priors for Fusion Capsule Polishing*.
@@ -16,10 +16,11 @@ then open `http://localhost:8000`, or just open `index.html` directly in a brows
 
 ## Structure
 
-- `index.html`, `style.css`, `script.js` — the page and its scroll-reveal /
-  stat-counter / methodology-stepper interactions
-- `assets/img/` — figures
-- `assets/video/` — generated-video clips (H.264 mp4) and a tracking-demo GIF
-- `assets/paper/` — the camera-ready PDF, linked from the page directly
-  (the page repo does not reference the research repo, so this must stay a
-  real local copy, not a relative path out of this repo)
+- `index.html`, `style.css`, `script.js`: the page and its stat counters, methodology stepper, and
+  BibTeX copy button
+- `assets/img/`: figures, equation images (`eq/`), and footer logos (`logos/`)
+- `assets/video/`: generated-video clips (H.264 mp4) and a tracking-demo GIF
+
+Colours: Texas A&M maroon (`#500000`) is the primary colour; the secondary palette in `style.css`
+(blue = speed, orange = slip, red = kinematic checks and limits, plus green and purple) matches the
+method and evaluation figures and the poster.

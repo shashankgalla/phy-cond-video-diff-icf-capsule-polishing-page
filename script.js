@@ -187,7 +187,27 @@
     }
   }
 
+  /* ---------- copy BibTeX ---------- */
+  function initCopy() {
+    var btn = document.getElementById("copy-bibtex");
+    var code = document.getElementById("bibtex-code");
+    if (!btn || !code) return;
+    btn.addEventListener("click", function () {
+      var text = code.textContent;
+      function done(ok) {
+        btn.textContent = ok ? "Copied" : "Select and copy";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else {
+        done(false);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initCopy();
     initReveal();
     initCounters();
     initNav();
