@@ -79,8 +79,8 @@
       <a href="#motivation">Motivation</a>
       <a href="#contributions">Contributions</a>
       <a href="#method">Method</a>
-      <a href="#results">Results</a>
       <a href="#evaluation">Evaluation</a>
+      <a href="#results">Results</a>
       <a href="#limitations">Limitations</a>
       <a href="#bibtex">BibTeX</a>
     </div>
@@ -393,8 +393,48 @@
   </div>
 </section>
 
+<!-- ============ EVALUATION ============ -->
+<section id="evaluation" class="section">
+  <div class="section-inner">
+    <h2 class="reveal">Evaluation protocol</h2>
+    <p>
+      Visual metrics such as FID and FVD do not show whether a generated video follows the requested speed and
+      slip. So we also track the capsule in each generated video, recover its circulation speed, and invert the
+      kinematic model to estimate slip. Before computing any rank, we drop clips whose recovered motion is outside
+      the physically plausible range (the validity gate).
+    </p>
+    <figure class="full-bleed-figure reveal">
+      <img src="assets/img/slip_evaluation_v3.png" alt="Evaluation pipeline: detection, tracking, inversion, validity gate" loading="lazy">
+      <figcaption>Generated clips pass through capsule detection, tracking, circulation recovery, kinematic
+      inversion, and a physical validity gate before rank accuracy is computed.</figcaption>
+    </figure>
+
+    <div class="two-col reverse reveal">
+      <figure>
+        <img class="eval-demo-video" src="assets/video/tracking_demo.gif" alt="Tracking overlay on a generated clip, following capsules with bounding boxes" loading="lazy">
+        <figcaption>Tracking on a generated clip. The yellow box and trail follow one tracked capsule.</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin-top:0">Why rank accuracy, not absolute error</h3>
+        <p>
+          We call a model controllable along an axis if it puts the requested conditions in the right
+          <i>order</i>, even when its absolute values are off. Rank accuracy is the fraction of clip pairs whose
+          measured order matches the requested order: 1 is perfect and 0.5 is chance. Rescaling the estimates does
+          not change it, as long as their order stays the same. Scoring uses no test labels and no training losses.
+          Its one calibration constant is fit on calibration clips and then fixed for every variant, seed, and
+          sweep.
+        </p>
+      </div>
+    </div>
+    <p class="footer-note">
+      Code to render the synthetic videos, build the data splits, and check the data is in a separate
+      repository: <a href="https://github.com/shashankgalla/icf-capsule-polishing-synthetic-data-tools">synthetic data tools</a>.
+    </p>
+  </div>
+</section>
+
 <!-- ============ RESULTS ============ -->
-<section id="results" class="section">
+<section id="results" class="section alt">
   <div class="section-inner">
     <h2 class="reveal">Results</h2>
 
@@ -458,46 +498,6 @@
         <figcaption>Synthetic regime (S<sub>C</sub>&nbsp;=&nbsp;0.50): every frame of the generated clip at each speed.</figcaption>
       </figure>
     </details>
-  </div>
-</section>
-
-<!-- ============ EVALUATION ============ -->
-<section id="evaluation" class="section alt">
-  <div class="section-inner">
-    <h2 class="reveal">Evaluation protocol</h2>
-    <p>
-      Visual metrics such as FID and FVD do not show whether a generated video follows the requested speed and
-      slip. So we also track the capsule in each generated video, recover its circulation speed, and invert the
-      kinematic model to estimate slip. Before computing any rank, we drop clips whose recovered motion is outside
-      the physically plausible range (the validity gate).
-    </p>
-    <figure class="full-bleed-figure reveal">
-      <img src="assets/img/slip_evaluation_v3.png" alt="Evaluation pipeline: detection, tracking, inversion, validity gate" loading="lazy">
-      <figcaption>Generated clips pass through capsule detection, tracking, circulation recovery, kinematic
-      inversion, and a physical validity gate before rank accuracy is computed.</figcaption>
-    </figure>
-
-    <div class="two-col reverse reveal">
-      <figure>
-        <img class="eval-demo-video" src="assets/video/tracking_demo.gif" alt="Tracking overlay on a generated clip, following capsules with bounding boxes" loading="lazy">
-        <figcaption>Tracking on a generated clip. The yellow box and trail follow one tracked capsule.</figcaption>
-      </figure>
-      <div>
-        <h3 style="margin-top:0">Why rank accuracy, not absolute error</h3>
-        <p>
-          We call a model controllable along an axis if it puts the requested conditions in the right
-          <i>order</i>, even when its absolute values are off. Rank accuracy is the fraction of clip pairs whose
-          measured order matches the requested order: 1 is perfect and 0.5 is chance. Rescaling the estimates does
-          not change it, as long as their order stays the same. Scoring uses no test labels and no training losses.
-          Its one calibration constant is fit on calibration clips and then fixed for every variant, seed, and
-          sweep.
-        </p>
-      </div>
-    </div>
-    <p class="footer-note">
-      Code to render the synthetic videos, build the data splits, and check the data is in a separate
-      repository: <a href="https://github.com/shashankgalla/icf-capsule-polishing-synthetic-data-tools">synthetic data tools</a>.
-    </p>
   </div>
 </section>
 
