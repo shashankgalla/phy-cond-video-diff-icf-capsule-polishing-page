@@ -125,7 +125,7 @@
     <video class="hero-video" autoplay loop muted playsinline poster="">
       <source src="assets/video/hero_real_footage.mp4" type="video/mp4">
     </video>
-    <div class="hero-video-caption">Raw overhead footage of the real polishing process.</div>
+    <div class="hero-video-caption">Raw top-down video of real capsule polishing.</div>
   </div>
 </header>
 
@@ -133,10 +133,10 @@
 <div class="tldr-wrap" id="tldr">
   <div class="tldr">
     <div class="tldr-tab">TL;DR</div>
-    <p>A recipe for <b>controllable polishing-process video</b>: <b>Physics conditioning</b> (Fourier scalar
-    conditioning plus two kinematic losses) steers a video diffusion model with <b>no calibrated simulator or PDE</b>, and a
-    tracking protocol <b>checks the generated motion for kinematic consistency</b>. Such surrogates could support
-    <b>anomaly detection and process understanding</b>.</p>
+    <p>We generate <b>controllable videos of capsule polishing</b>. A video diffusion model takes the polishing
+    speed and contact slip as inputs and is trained with two kinematic losses, with <b>no calibrated simulator or
+    PDE</b>. We then track the capsule in each generated video to <b>check that its motion follows the
+    kinematics</b>. Such video models could support <b>anomaly detection and process understanding</b>.</p>
   </div>
 </div>
 
@@ -180,33 +180,33 @@
     <div class="two-col reveal">
       <div>
         <p class="lead">
-          ICF target capsules are polished in a V&#8209;groove lapping fixture. The capsule circulates around the
-          groove at speed <i>&omega;<sub>c</sub></i>, driven by the baseplate's polishing speed <i>&omega;<sub>p</sub></i>,
-          while a head&#8209;contact slip ratio <i>S<sub>C</sub></i> (pure rolling at 0, pure sliding at 1) governs
-          how much of that motion comes from sliding versus rolling contact.
+          ICF target capsules are polished in a V&#8209;groove lapping fixture. The baseplate turns at the polishing
+          speed <i>&omega;<sub>p</sub></i>, and each capsule travels around the groove at the circulation speed
+          <i>&omega;<sub>c</sub></i>. The contact slip <i>S<sub>C</sub></i> sets how much the capsule slides, rather
+          than rolls, at the head contact: 0 is pure rolling and 1 is pure sliding.
         </p>
         <p>
-          The process is recorded by a single top&#8209;down camera. <i>&omega;<sub>c</sub></i> can be recovered
-          from that video by tracking the capsule; <i>S<sub>C</sub></i> cannot, since the overhead view exposes
-          circulation, not the tangential velocity at the shell&#8209;pad interface. No calibrated simulator exists
-          for this real footage. We therefore ask: Given a reference frame and a requested
-          (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>), can a video diffusion model generate a plausible clip,
-          and can we tell whether it listened to the physics?
+          A single camera records the process from above. Tracking the capsule in this video gives
+          <i>&omega;<sub>c</sub></i>, but not <i>S<sub>C</sub></i>: the top view shows where the capsule goes, not how
+          it slides against the pad. No calibrated simulator exists for this setup. So we ask two questions. Given a
+          first frame and a requested (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>), can a video diffusion model
+          generate a realistic clip? And can we check whether the motion in that clip follows the requested speed
+          and slip?
         </p>
       </div>
       <figure>
         <img src="assets/img/polishing_schematics_v3.png" alt="V-groove lapping geometry showing ball circulation speed, self-spin, and contact points" loading="lazy">
-        <figcaption>Lee et al.&rsquo;s concentric V&#8209;groove kinematic model: The geometry our conditioning and evaluation are both built on.</figcaption>
+        <figcaption>Kinematic model of concentric V&#8209;groove lapping (Lee et al., IJMTM 2006). Its equations give both the training targets and the scoring.</figcaption>
       </figure>
     </div>
 
-    <p class="gap-lead">Physics-guided generators assume signals that polishing lacks</p>
+    <p class="gap-lead">Existing physics-guided video generators need signals that polishing lacks</p>
     <div class="gap-grid">
       <div class="card gap-card t-blue">
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-sliders"/></svg></span>
         <div>
           <h4>Scalar conditioning</h4>
-          <p><span class="x">&#10007;</span> No check that the generated motion obeys the physics
+          <p><span class="x">&#10007;</span> Speed and slip go in, but the motion is never checked
           <span class="cite">(Perez et al., AAAI 2018)</span></p>
         </div>
       </div>
@@ -214,28 +214,28 @@
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-pde"/></svg></span>
         <div>
           <h4>PDE residual losses</h4>
-          <p><span class="x">&#10007;</span> No known PDE governs head&#8209;contact slip
+          <p><span class="x">&#10007;</span> Need a known PDE; none exists for contact slip
           <span class="cite">(Bastek et al., ICLR 2025)</span></p>
         </div>
       </div>
       <div class="card gap-card t-purple">
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-cube"/></svg></span>
         <div>
-          <h4>Simulator in the loop</h4>
-          <p><span class="x">&#10007;</span> No calibrated simulator of the hidden fixture state
+          <h4>Simulators in the loop</h4>
+          <p><span class="x">&#10007;</span> No calibrated simulator of the hidden capsule state
           <span class="cite">(Liu et al., ECCV 2024)</span></p>
         </div>
       </div>
       <div class="card gap-card t-green">
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-flow"/></svg></span>
         <div>
-          <h4>Dense motion signals</h4>
-          <p><span class="x">&#10007;</span> Dense correspondences are unreliable on a featureless specular shell
+          <h4>Optical flow and trajectories</h4>
+          <p><span class="x">&#10007;</span> Unreliable on a featureless, reflective shell
           <span class="cite">(Montanaro et al., NeurIPS 2024)</span></p>
         </div>
       </div>
     </div>
-    <div class="need">Need: Controllable video surrogates that follow the kinematics, using only video and a scalar kinematic model</div>
+    <div class="need">Need: Controllable video surrogates that use only the scalar kinematics</div>
   </div>
 </section>
 
@@ -243,8 +243,8 @@
 <section id="contributions" class="section">
   <div class="section-inner">
     <h2 class="reveal">Contributions</h2>
-    <p class="section-note">The backbone, LoRA, and Fourier features are standard components; the contribution is how
-    they are supervised and evaluated for a real process with no simulator.</p>
+    <p class="section-note">The backbone, LoRA, and Fourier features are standard. Our contribution is how we train
+    and evaluate them for a real process that has no simulator.</p>
     <div class="contrib-grid">
 
       <article class="card contrib-card t-blue">
@@ -252,12 +252,12 @@
           <span class="icon-disc solid"><svg aria-hidden="true"><use href="#i-wave"/></svg></span>
           <div><span class="contrib-num">CONTRIBUTION (i)</span><h3>Physics conditioning</h3></div>
         </div>
-        <p>Physics enters a frozen, LoRA&#8209;adapted SVD&#8209;xt in two ways: <b>(1) Fourier scalar
-        conditioning</b> of (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>) in cross&#8209;attention, and
-        <b>(2) kinematic losses</b> that tie latent motion to the analytical speed and slip relations. No calibrated
-        simulator or dense motion labels are needed.</p>
+        <p>We add physics to a frozen SVD&#8209;xt video model, adapted with LoRA, in two ways: <b>(1) Fourier
+        tokens</b> carry (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>) into cross&#8209;attention, and
+        <b>(2) two kinematic losses</b> tie the motion in the latent video to the speed and slip equations. No
+        calibrated simulator or dense motion labels are needed.</p>
         <div class="contrib-visual">
-          <div class="flow" aria-label="(1) Operating scalars become Fourier tokens for SVD-xt with LoRA; (2) L_dyn and L_ratio supervise its latent motion">
+          <div class="flow" aria-label="(1) Speed and slip become Fourier tokens for SVD-xt with LoRA; (2) L_dyn and L_ratio supervise its latent motion">
             <div class="flow-col">
               <span class="chip math t-blue"><span>&omega;<sub>p</sub></span></span>
               <span class="chip math t-orange"><span>S<sub>C</sub></span></span>
@@ -282,8 +282,9 @@
           <span class="icon-disc solid"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
           <div><span class="contrib-num">CONTRIBUTION (ii)</span><h3>Kinematic evaluation</h3></div>
         </div>
-        <p>Recover capsule circulation from generated pixels, invert the kinematic model, and report speed and slip
-        rank accuracy with 95% CIs and gate yield, alongside visual metrics.</p>
+        <p>We track the capsule in each generated video, recover its circulation speed, and invert the kinematic
+        model to estimate slip. We report speed and slip rank accuracy with 95% confidence intervals, the share of
+        clips that pass a validity gate (yield), and standard visual metrics.</p>
         <div class="contrib-visual">
           <div class="flow" aria-label="Detect, track, invert, gate">
             <div class="flow-col grow"><span class="chip t-blue"><span>Detect</span></span></div>
@@ -302,8 +303,8 @@
           <span class="icon-disc solid"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span>
           <div><span class="contrib-num">CONTRIBUTION (iii)</span><h3>What is controllable</h3></div>
         </div>
-        <p>Speed is controllable in real video; slip ordering is learnable only with known synthetic labels. Real
-        slip ordering stays at chance.</p>
+        <p>Speed is controllable in real videos. Slip ordering is learned only in synthetic videos with known labels;
+        in real videos it stays at chance.</p>
         <div class="contrib-visual">
           <ul class="checklist">
             <li><span class="ok">&#10003;</span> Real speed rank <b>0.985</b></li>
@@ -321,42 +322,42 @@
 <section id="method" class="section alt">
   <div class="section-inner">
     <h2 class="reveal">Method</h2>
-    <p class="lead">Physics conditioning injects the operating physics into a frozen video diffusion model in two ways.</p>
+    <p class="lead">Physics conditioning gives a frozen video diffusion model the polishing speed and contact slip in two ways.</p>
     <div class="phys-grid">
       <div class="card phys-card t-maroon">
         <span class="num-badge big">1</span>
         <div>
           <h4>Fourier scalar conditioning</h4>
-          <p>The polishing speed <i>&omega;<sub>p</sub></i> and slip ratio <i>S<sub>C</sub></i> are Fourier&#8209;encoded,
-          projected by small MLPs into physics tokens, and injected into every cross&#8209;attention layer of the frozen
-          SVD&#8209;xt, which is adapted with LoRA. This tells the model <i>which</i> operating condition to generate.</p>
+          <p>The polishing speed <i>&omega;<sub>p</sub></i> and contact slip <i>S<sub>C</sub></i> are encoded with Fourier
+          features and mapped by small MLPs to physics tokens. The tokens enter every cross&#8209;attention layer of the
+          frozen SVD&#8209;xt, which is adapted with LoRA. They tell the model <i>which</i> speed and slip to generate.</p>
         </div>
       </div>
       <div class="card phys-card t-maroon">
         <span class="num-badge big">2</span>
         <div>
           <h4>Kinematic losses</h4>
-          <p>During training, <i>L</i><sub>dyn</sub> ranks latent frame&#8209;difference motion by the analytical sliding
-          speed <i>V</i><sub>eff</sub>, and <i>L</i><sub>ratio</sub> matches it to the slip target
-          <i>R<sub>T</sub></i>(<i>S<sub>C</sub></i>) within each RPM. This makes the generated motion <i>follow</i> the
-          kinematics.</p>
+          <p>During training, <i>L</i><sub>dyn</sub> asks clips with a higher sliding speed <i>V</i><sub>eff</sub> to show
+          more motion between latent frames. <i>L</i><sub>ratio</sub> asks that motion, within each RPM, to follow the
+          slip target <i>R<sub>T</sub></i>(<i>S<sub>C</sub></i>). Together they push the generated motion to
+          <i>follow</i> the kinematics.</p>
         </div>
       </div>
     </div>
-    <p>Step through the diagram stage by stage.</p>
+    <p>Step through the diagram one stage at a time.</p>
     <div class="stepper reveal" id="method-stepper"
          data-steps='[33,74,100,100]'
          data-band='78.3'
          data-titles='["Input","Diffusion core","Kinematic losses","Inference"]'
          data-captions='[
-           "A polishing video and the requested operating scalars (RPM, slip ratio) enter the model. The first frame is encoded by a frozen CLIP image encoder; each scalar is Fourier-encoded and projected by a small MLP into a token.",
-           "SVD-xt is frozen (gray); only the LoRA adapters and the Fourier physics encoder (blue) are trained. The physics tokens enter every cross-attention layer, conditioning the denoised latent on the requested speed and slip. Training ends at the predicted clean latent; nothing is decoded to pixels yet.",
-           "The predicted clean latent yields a frame-difference scalar, compared against the analytical sliding speed and slip ratio from the differentiable V-groove kinematics. Together L_dyn and L_ratio push the generated dynamics toward the requested physics.",
-           "At inference there is no target clip. Starting from random noise, the same frozen encoders and trained adapters are reused to build the conditioning once, and the UNet alternates with the sampling scheduler for the DDIM steps. Only the final latent is decoded by the frozen VAE, once, into the generated video."
+           "The inputs are a polishing video, its polishing speed (RPM), and its contact slip. A frozen CLIP image encoder encodes the first frame. Each scalar is Fourier-encoded and mapped by a small MLP to a token.",
+           "SVD-xt stays frozen (gray). Only the LoRA adapters and the Fourier physics encoder (blue) are trained. The physics tokens enter every cross-attention layer, so denoising depends on the requested speed and slip. During training, the model stops at the predicted clean latent; no frames are decoded to pixels.",
+           "From the predicted clean latent, we compute one motion score per clip: the average change between consecutive latent frames. L_dyn compares this score with the sliding speed, and L_ratio compares it with the slip target, both from the V-groove kinematics. Together they push the generated motion toward the requested speed and slip.",
+           "At inference there is no target clip. We start from random noise and build the conditioning once, from the first frame and the requested speed and slip. The UNet then runs 25 DDIM denoising steps. The frozen VAE decodes only the final latent into the generated video."
          ]'>
       <div class="stepper-frame">
-        <div class="layer layer-bg"><img src="assets/img/methodology_v3.png" alt="" aria-hidden="true"></div>
-        <div class="layer layer-fg"><img src="assets/img/methodology_v3.png" alt="Method overview diagram, revealed stage by stage"></div>
+        <div class="layer layer-bg"><img src="assets/img/methodology_v4.png" alt="" aria-hidden="true"></div>
+        <div class="layer layer-fg"><img src="assets/img/methodology_v4.png" alt="Method overview diagram, revealed stage by stage"></div>
         <div class="sweep-edge"></div>
       </div>
       <div class="stepper-controls">
@@ -367,26 +368,26 @@
       <div class="stepper-caption" id="stepper-caption"></div>
     </div>
 
-    <h3>From kinematics to loss</h3>
-    <p>Lee et al.&rsquo;s V&#8209;groove model <span class="cite">(IJMTM 2006)</span> assumes rolling at the groove
-    contacts and slip <i>S<sub>C</sub></i> at the head contact. It gives one target for speed and one for slip, and
-    each becomes a loss on the latent frame&#8209;difference motion <i>D</i><sup>lat</sup>.</p>
+    <h3>From kinematics to losses</h3>
+    <p>Lee et al.&rsquo;s V&#8209;groove model <span class="cite">(IJMTM 2006)</span> assumes pure rolling at the two groove
+    contacts and slip <i>S<sub>C</sub></i> at the head contact. It gives one target for speed and one for slip. Each
+    target becomes a loss on <i>D</i><sup>lat</sup>, the average change between consecutive latent frames.</p>
     <div class="loss-grid">
       <div class="card loss-card t-blue">
         <h4>Speed target &rarr; dynamics loss</h4>
         <img class="eq" width="353" src="assets/img/eq/eq_veff.png" alt="V_eff equals the square root of (R_g omega_c) squared plus (R_b omega_b) squared plus V_C squared">
-        <p class="fact">Linear in &omega;<sub>p</sub> at fixed slip</p>
+        <p class="fact">Proportional to &omega;<sub>p</sub> at fixed slip</p>
         <span class="down" aria-hidden="true">&#8595;</span>
         <img class="eq" width="370" src="assets/img/eq/eq_ldyn.png" alt="L_dyn equals minus the correlation between V_eff and D_lat over the batch">
-        <p>Faster kinematics should look faster: Rank latent motion by <i>V</i><sub>eff</sub> across the batch.</p>
+        <p>Clips with a higher <i>V</i><sub>eff</sub> should show more motion. The loss compares order across the batch, not units.</p>
       </div>
       <div class="card loss-card t-orange">
         <h4>Slip target &rarr; ratio loss</h4>
         <img class="eq" width="242" src="assets/img/eq/eq_rt.png" alt="R_T equals omega_c over omega_p equals (1 + S_C sin theta) over (1 + sin theta)">
-        <p class="fact">Rises with <i>S<sub>C</sub></i>; RPM cancels</p>
+        <p class="fact">Rises with <i>S<sub>C</sub></i>; speed cancels out</p>
         <span class="down" aria-hidden="true">&#8595;</span>
         <img class="eq" width="479" src="assets/img/eq/eq_lratio.png" alt="L_ratio is the mean over RPM strata of the squared gap between normalized D and normalized R_T">
-        <p>Within each RPM, normalized latent motion should track <i>R<sub>T</sub></i>(<i>S<sub>C</sub></i>).</p>
+        <p>Within each RPM, divide <i>D</i><sup>lat</sup> and <i>R<sub>T</sub></i> by their means, then match them.</p>
       </div>
     </div>
   </div>
@@ -420,15 +421,15 @@
       </div>
     </div>
     <p class="caveat">
-      Real slip is not a measured label. Each real video is conditioned on a value drawn from a concentrated prior,
-      because the overhead video exposes capsule circulation, not the shell&#8209;pad interface. Real slip rank
-      therefore stays at chance (0.502), as expected. The synthetic slip result is a positive&#8209;control
-      identifiability test with known labels, not a claim of real&#8209;video slip control.
+      Real videos have no measured slip. Each real video gets one slip value drawn from a narrow prior (mean
+      0.95), because the top view shows where the capsule goes, not how it slides against the pad. As expected,
+      real slip rank stays at chance (0.502). The synthetic result tests whether slip can be learned when the labels
+      are known. It is not a claim of slip control in real videos.
     </p>
 
-    <h3><span class="regime-tag real">Real</span>Generated video, real regime</h3>
-    <p class="section-note">Default model, held&#8209;out clips at each of the four training speeds. Clips are 30
-    frames at the native capture resolution used during training (a thin top&#8209;down crop of the groove track).</p>
+    <h3><span class="regime-tag real">Real</span>Generated videos, real regime</h3>
+    <p class="section-note">Default model, held&#8209;out clips at each of the four training speeds. Each clip has 30
+    frames at the training resolution: a thin top&#8209;down crop of the groove track.</p>
     <div class="video-grid">
       <figure class="reveal"><video autoplay loop muted playsinline><source src="assets/video/gen_real_21rpm.mp4" type="video/mp4"></video><figcaption>21 RPM</figcaption></figure>
       <figure class="reveal"><video autoplay loop muted playsinline><source src="assets/video/gen_real_48rpm.mp4" type="video/mp4"></video><figcaption>48 RPM</figcaption></figure>
@@ -436,9 +437,9 @@
       <figure class="reveal"><video autoplay loop muted playsinline><source src="assets/video/gen_real_108rpm.mp4" type="video/mp4"></video><figcaption>108 RPM</figcaption></figure>
     </div>
 
-    <h3><span class="regime-tag synth">Synthetic</span>Generated video, synthetic regime (known slip = 0.50)</h3>
-    <p class="section-note">Same model, rendered regime with known slip labels, used to test whether slip is
-    identifiable at all when it is actually exposed to the conditioning and evaluation pipeline.</p>
+    <h3><span class="regime-tag synth">Synthetic</span>Generated videos, synthetic regime (known slip 0.50)</h3>
+    <p class="section-note">Same recipe, trained and tested on rendered videos with known slip labels. This
+    regime tests whether slip can be learned at all when the labels are known.</p>
     <div class="video-grid">
       <figure class="reveal"><video autoplay loop muted playsinline><source src="assets/video/gen_synth_21rpm.mp4" type="video/mp4"></video><figcaption>21 RPM</figcaption></figure>
       <figure class="reveal"><video autoplay loop muted playsinline><source src="assets/video/gen_synth_48rpm.mp4" type="video/mp4"></video><figcaption>48 RPM</figcaption></figure>
@@ -450,11 +451,11 @@
       <summary>Show all 30 frames per speed (full clips, both regimes)</summary>
       <figure>
         <img src="assets/img/qual_frames_real.jpg" alt="All 30 generated frames at each real-regime speed" loading="lazy">
-        <figcaption>Real regime: Every frame of the generated clip at each speed, read left to right then top to bottom.</figcaption>
+        <figcaption>Real regime: every frame of the generated clip at each speed, read left to right, then top to bottom.</figcaption>
       </figure>
       <figure>
         <img src="assets/img/qual_frames_synthetic.jpg" alt="All 30 generated frames at each synthetic-regime speed" loading="lazy">
-        <figcaption>Synthetic regime (S<sub>C</sub>&nbsp;=&nbsp;0.50): Every frame of the generated clip at each speed.</figcaption>
+        <figcaption>Synthetic regime (S<sub>C</sub>&nbsp;=&nbsp;0.50): every frame of the generated clip at each speed.</figcaption>
       </figure>
     </details>
   </div>
@@ -465,10 +466,10 @@
   <div class="section-inner">
     <h2 class="reveal">Evaluation protocol</h2>
     <p>
-      Perceptual metrics like FID or FVD say nothing about whether a generated video obeys the requested physics.
-      We instead track the capsule in generated pixels, recover its circulation speed, invert the kinematic model
-      to estimate slip, and discard clips whose recovered motion falls outside the physically plausible range for
-      the suite before any rank is computed.
+      Visual metrics such as FID and FVD do not show whether a generated video follows the requested speed and
+      slip. So we also track the capsule in each generated video, recover its circulation speed, and invert the
+      kinematic model to estimate slip. Before computing any rank, we drop clips whose recovered motion is outside
+      the physically plausible range (the validity gate).
     </p>
     <figure class="full-bleed-figure reveal">
       <img src="assets/img/slip_evaluation_v3.png" alt="Evaluation pipeline: detection, tracking, inversion, validity gate" loading="lazy">
@@ -479,22 +480,23 @@
     <div class="two-col reverse reveal">
       <figure>
         <img class="eval-demo-video" src="assets/video/tracking_demo.gif" alt="Tracking overlay on a generated clip, following capsules with bounding boxes" loading="lazy">
-        <figcaption>Live tracking overlay on a generated clip. The box follows the capsule the aggregation step keeps.</figcaption>
+        <figcaption>Tracking on a generated clip. The yellow box and trail follow one tracked capsule.</figcaption>
       </figure>
       <div>
-        <h3 style="margin-top:0">Why rank, not absolute error</h3>
+        <h3 style="margin-top:0">Why rank accuracy, not absolute error</h3>
         <p>
-          A surrogate is controllable along an axis if it <i>ranks</i> operating conditions correctly, even if its
-          absolute calibration is imperfect. Rank accuracy equals 1 when generated clips are perfectly ordered by the
-          conditioning variable, 0.5 at chance, and is insensitive to monotone rescaling of the recovered estimate.
-          Tracking, calibration, and the validity gate are fit without test labels and held fixed across every
-          variant, seed, and sweep.
+          We call a model controllable along an axis if it puts the requested conditions in the right
+          <i>order</i>, even when its absolute values are off. Rank accuracy is the fraction of clip pairs whose
+          measured order matches the requested order: 1 is perfect and 0.5 is chance. Rescaling the estimates does
+          not change it, as long as their order stays the same. Scoring uses no test labels and no training losses.
+          Its one calibration constant is fit on calibration clips and then fixed for every variant, seed, and
+          sweep.
         </p>
       </div>
     </div>
     <p class="footer-note">
-      Rendering, split construction, and integrity checks for the synthetic slip-sweep regime are released
-      separately: <a href="https://github.com/shashankgalla/icf-capsule-polishing-synthetic-data-tools">Synthetic data tooling repo</a>.
+      Code to render the synthetic videos, build the data splits, and check the data is in a separate
+      repository: <a href="https://github.com/shashankgalla/icf-capsule-polishing-synthetic-data-tools">synthetic data tools</a>.
     </p>
   </div>
 </section>
@@ -504,20 +506,20 @@
   <div class="section-inner narrow">
     <h2 class="reveal">Limitations</h2>
     <ul class="limitations-list reveal">
-      <li><b>Real slip is unmeasured.</b> The model is a kinematic video surrogate, not a validated real&#8209;slip
-      controller. The synthetic result shows that slip is learnable when labels exist, not synthetic&#8209;to&#8209;real
-      transfer.</li>
-      <li><b>Small real dataset.</b> 564 retained videos from four source videos in one regime; broad transfer to
-      other processes is not established.</li>
-      <li><b>Lower yield on synthetic video.</b> For the full model, 66.6% of synthetic sweep cells pass the validity
-      gate, versus 95.9% on real video.</li>
-      <li><b>Boundary speeds extrapolate worse.</b> Under leave&#8209;one&#8209;speed&#8209;out evaluation on real
-      video, speed rank is 0.63 to 0.64 at 21 and 108 RPM versus 0.83 to 0.88 at the interior speeds.</li>
-      <li><b>Not a process&#8209;optimization tool.</b> It predicts plausible kinematic video, not material removal,
-      roughness, or defect formation.</li>
-      <li><b>Shared kinematic model; self&#8209;spin untested.</b> Training targets and scoring use the same
-      analytical kinematics. The tracker recovers circulation (<i>&omega;<sub>c</sub></i>); self&#8209;spin
-      (<i>&omega;<sub>b</sub></i>) appears mainly as surface texture.</li>
+      <li><b>Real slip is not measured.</b> The model generates videos whose motion follows the kinematics; it is
+      not a validated controller of real slip. The synthetic result shows that slip can be learned when labels
+      exist. It does not show transfer from synthetic to real videos.</li>
+      <li><b>Small real dataset.</b> We use 564 real videos cut from four source recordings of one setup. Transfer
+      to other processes is untested.</li>
+      <li><b>Lower yield on synthetic videos.</b> For the full model, 66.6% of synthetic clips pass the validity
+      gate, versus 95.9% of real clips.</li>
+      <li><b>Weaker at the boundary speeds.</b> When one training speed is held out on real videos, speed rank is
+      0.63 to 0.64 for the outer speeds (21 and 108 RPM) and 0.83 to 0.88 for the inner speeds (48 and 78 RPM).</li>
+      <li><b>Not a process optimization tool.</b> The model generates plausible motion. It does not predict material
+      removal, surface roughness, or defect formation.</li>
+      <li><b>One kinematic model for training and scoring; self&#8209;spin untested.</b> The training targets and the
+      scorer use the same analytical kinematics. The tracker recovers circulation (<i>&omega;<sub>c</sub></i>), but
+      self&#8209;spin (<i>&omega;<sub>b</sub></i>) shows up mainly as surface texture, so it is not tested.</li>
     </ul>
   </div>
 </section>
