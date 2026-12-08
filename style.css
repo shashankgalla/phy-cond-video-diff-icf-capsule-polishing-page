@@ -266,16 +266,38 @@ code, .bibtex-block {
   justify-content: center;
   padding: 1rem 1.6rem;
 }
-.tldr p {
-  margin: 0;
-  padding: 1rem 1.4rem;
+.tldr-body {
+  padding: 1rem 1.4rem 1.1rem;
   color: var(--ink);
-  font-size: 1.04rem;
+  font-size: 1rem;
 }
+.tldr-lead {
+  margin: 0 0 .7rem;
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.tldr-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .35rem 1.1rem;
+  margin: 0;
+}
+.tldr-list dt {
+  color: var(--maroon);
+  font-weight: 800;
+  font-size: .78rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding-top: .22rem;
+}
+.tldr-list dd { margin: 0; }
 .tldr b { color: var(--maroon); }
 @media (max-width: 640px) {
   .tldr { grid-template-columns: 1fr; }
   .tldr-tab { padding: .55rem; }
+  .tldr-list { grid-template-columns: 1fr; gap: .1rem; }
+  .tldr-list dd { margin-bottom: .45rem; }
 }
 
 /* ---------- sections ---------- */

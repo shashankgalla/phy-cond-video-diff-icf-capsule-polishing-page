@@ -133,10 +133,24 @@
 <div class="tldr-wrap" id="tldr">
   <div class="tldr">
     <div class="tldr-tab">TL;DR</div>
-    <p>We generate <b>controllable videos of capsule polishing</b>. A video diffusion model takes the polishing
-    speed and contact slip as inputs and is trained with two kinematic losses, with <b>no calibrated simulator or
-    PDE</b>. We then track the capsule in each generated video to <b>check that its motion follows the
-    kinematics</b>. Such video models could support <b>anomaly detection and process understanding</b>.</p>
+    <div class="tldr-body">
+      <p class="tldr-lead">A recipe for <b>controllable video generation</b> when a process has <b>no simulator</b>,
+      only video and a simple kinematic model.</p>
+      <dl class="tldr-list">
+        <dt>Problem</dt>
+        <dd>Generate videos whose motion follows the chosen operating conditions, even when some of them are never
+        measured. Case study: ICF capsule polishing, where the motion depends on polishing speed and contact slip.</dd>
+        <dt>Recipe</dt>
+        <dd>Condition a video diffusion model on the operating conditions and train it with two losses from the
+        kinematic model.</dd>
+        <dt>Check</dt>
+        <dd>Track the capsule in each generated video and test whether its motion matches the chosen speed and
+        slip.</dd>
+        <dt>Result</dt>
+        <dd>Speed is controllable in real videos (rank accuracy <b>0.985</b>). Slip is learned when labels are known
+        (synthetic videos, <b>0.735</b>) but stays at chance in real videos, where it is not measured.</dd>
+      </dl>
+    </div>
   </div>
 </div>
 
