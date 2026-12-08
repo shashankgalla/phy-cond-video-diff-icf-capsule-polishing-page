@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,600&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261208">
+<link rel="stylesheet" href="style.css?v=20261208b">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
       <a href="#evaluation">Evaluation</a>
       <a href="#results">Results</a>
       <a href="#limitations">Limitations</a>
+      <a href="#references">References</a>
       <a href="#bibtex">BibTeX</a>
     </div>
   </div>
@@ -194,6 +195,7 @@
     <div class="two-col reveal">
       <div>
         <p class="lead">
+          Capsule surface quality is critical in ICF experiments <a class="cite" href="#ref-tiwari2025">(Tiwari et al., Fusion Sci. Technol. 2025)</a>.
           ICF target capsules are polished in a V&#8209;groove lapping fixture. The baseplate rotates at the
           polishing speed <i>&omega;<sub>p</sub></i>, and each capsule circulates around the groove at the speed <i>&omega;<sub>c</sub></i>.
           The head&#8209;contact slip <i>S<sub>C</sub></i> describes the sliding at the head contact, from pure rolling
@@ -210,46 +212,46 @@
       </div>
       <figure>
         <img src="assets/img/polishing_schematics_v3.png" alt="V-groove polishing geometry showing the capsule circulation speed, self-spin, and contact points" loading="lazy">
-        <figcaption>Kinematic model of concentric V&#8209;groove lapping (Lee et al., IJMTM 2006). The same equations provide the training targets and the evaluation.</figcaption>
+        <figcaption>Kinematic model of concentric V&#8209;groove lapping <a class="cite" href="#ref-lee2006">(Lee et al., IJMTM 2006)</a>. The same equations provide the training targets and the evaluation.</figcaption>
       </figure>
     </div>
 
-    <p class="gap-lead">Physics-guided video generators require signals that capsule polishing lacks</p>
+    <p class="gap-lead">Physics-guided video generators require signals that polishing lacks</p>
     <div class="gap-grid">
       <div class="card gap-card t-blue">
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-sliders"/></svg></span>
         <div>
           <h4>Scalar conditioning</h4>
-          <p><span class="x">&#10007;</span> The generated motion is not evaluated against the input scalars
-          <span class="cite">(Perez et al., AAAI 2018)</span></p>
+          <p><span class="x">&#10007;</span> No kinematic evaluation of motion
+          <a class="cite" href="#ref-zhang2023">(Zhang et al., ICCV 2023;</a> <a class="cite" href="#ref-ye2023">Ye et al., arXiv 2023)</a></p>
         </div>
       </div>
       <div class="card gap-card t-orange">
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-pde"/></svg></span>
         <div>
           <h4>PDE residual losses</h4>
-          <p><span class="x">&#10007;</span> Require a governing PDE, which is not known for head&#8209;contact slip
-          <span class="cite">(Bastek et al., ICLR 2025)</span></p>
+          <p><span class="x">&#10007;</span> No governing PDE is known for polishing
+          <a class="cite" href="#ref-bastek2025">(Bastek et al., ICLR 2025)</a></p>
         </div>
       </div>
       <div class="card gap-card t-purple">
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-cube"/></svg></span>
         <div>
           <h4>Simulators in the loop</h4>
-          <p><span class="x">&#10007;</span> Require a calibrated simulator, which is not available for the hidden capsule state
-          <span class="cite">(Liu et al., ECCV 2024)</span></p>
+          <p><span class="x">&#10007;</span> No calibrated simulator of the hidden capsule state
+          <a class="cite" href="#ref-liu2024">(Liu et al., ECCV 2024)</a></p>
         </div>
       </div>
       <div class="card gap-card t-green">
         <span class="icon-disc"><svg aria-hidden="true"><use href="#i-flow"/></svg></span>
         <div>
           <h4>Optical flow and trajectories</h4>
-          <p><span class="x">&#10007;</span> Dense correspondences are unreliable on the featureless, specular capsule surface
-          <span class="cite">(Montanaro et al., NeurIPS 2024)</span></p>
+          <p><span class="x">&#10007;</span> Unreliable on blurred, occluded capsules
+          <a class="cite" href="#ref-montanaro2024">(Montanaro et al., NeurIPS 2024)</a></p>
         </div>
       </div>
     </div>
-    <div class="need">Capsule polishing requires controllable video surrogates that use only the operating scalars (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>)</div>
+    <div class="need">Capsule polishing requires controllable video surrogates</div>
   </div>
 </section>
 
@@ -342,9 +344,9 @@
         <span class="num-badge big">1</span>
         <div>
           <h4>Fourier scalar conditioning</h4>
-          <p>The polishing speed <i>&omega;<sub>p</sub></i> and the head&#8209;contact slip <i>S<sub>C</sub></i> are Fourier&#8209;encoded and mapped by
-          small MLPs to physics tokens. The tokens enter every cross&#8209;attention layer of the frozen SVD&#8209;xt,
-          which is adapted with LoRA. The tokens specify the speed and slip of the generated video.</p>
+          <p>The polishing speed <i>&omega;<sub>p</sub></i> and the head&#8209;contact slip <i>S<sub>C</sub></i> are Fourier&#8209;encoded <a class="cite" href="#ref-tancik2020">(Tancik et al., NeurIPS 2020)</a> and mapped by
+          small MLPs to physics tokens. The tokens enter every cross&#8209;attention layer of the frozen SVD&#8209;xt
+          <a class="cite" href="#ref-blattmann2023">(Blattmann et al., arXiv 2023)</a>, which is adapted with LoRA <a class="cite" href="#ref-hu2022">(Hu et al., ICLR 2022)</a>. The tokens specify the speed and slip of the generated video.</p>
         </div>
       </div>
       <div class="card phys-card t-maroon">
@@ -358,6 +360,8 @@
         </div>
       </div>
     </div>
+    <p class="section-note">At inference, DDIM sampling <a class="cite" href="#ref-song2021">(Song et al., ICLR 2021)</a> with classifier&#8209;free
+    guidance <a class="cite" href="#ref-ho2022">(Ho and Salimans, arXiv 2022)</a> generates the video from the first frame and the requested scalars.</p>
     <p>Select a stage to show the corresponding part of the diagram.</p>
     <div class="stepper reveal" id="method-stepper"
          data-steps='[33,74,100,100]'
@@ -383,7 +387,7 @@
     </div>
 
     <h3>From the kinematic model to the physics losses</h3>
-    <p>Lee&rsquo;s kinematic model <span class="cite">(IJMTM 2006)</span> assumes no slip at the two groove contacts
+    <p>Lee&rsquo;s kinematic model <a class="cite" href="#ref-lee2006">(Lee et al., IJMTM 2006)</a> assumes no slip at the two groove contacts
     and slip <i>S<sub>C</sub></i> at the head contact. The model provides one target for the speed and one target for the
     slip. Each target defines one loss on the latent frame&#8209;difference scalar <i>D</i><sup>lat</sup>.</p>
     <div class="loss-grid">
@@ -420,7 +424,8 @@
     <figure class="full-bleed-figure reveal">
       <img src="assets/img/slip_evaluation_v3.png" alt="Evaluation pipeline: detection, tracking, inversion, validity gate" loading="lazy">
       <figcaption>Generated clips pass through capsule detection, tracking, circulation speed estimation, kinematic
-      inversion, and a physical validity gate before rank accuracy is computed.</figcaption>
+      inversion, and a physical validity gate before rank accuracy is computed. Detection uses YOLO11n, and tracking
+      uses ByteTrack <a class="cite" href="#ref-zhang2022">(Zhang et al., ECCV 2022)</a>.</figcaption>
     </figure>
 
     <div class="two-col reverse reveal">
@@ -539,8 +544,30 @@
   </div>
 </section>
 
+<!-- ============ REFERENCES ============ -->
+<section id="references" class="section alt">
+  <div class="section-inner narrow">
+    <h2 class="reveal">References</h2>
+    <ol class="refs-list">
+      <li id="ref-bastek2025">J.-H. Bastek, W. Sun, and D. M. Kochmann. Physics-informed diffusion models. <i>ICLR</i>, 2025. <a href="https://openreview.net/forum?id=tpYeermigp">OpenReview</a></li>
+      <li id="ref-blattmann2023">A. Blattmann, T. Dockhorn, S. Kulal, et al. Stable Video Diffusion: Scaling latent video diffusion models to large datasets. <i>arXiv:2311.15127</i>, 2023. <a href="https://arxiv.org/abs/2311.15127">arXiv</a></li>
+      <li id="ref-ho2022">J. Ho and T. Salimans. Classifier-free diffusion guidance. <i>arXiv:2207.12598</i>, 2022. <a href="https://arxiv.org/abs/2207.12598">arXiv</a></li>
+      <li id="ref-hu2022">E. J. Hu, Y. Shen, P. Wallis, et al. LoRA: Low-rank adaptation of large language models. <i>ICLR</i>, 2022. <a href="https://openreview.net/forum?id=nZeVKeeFYf9">OpenReview</a></li>
+      <li id="ref-lee2006">R.-T. Lee, Y.-C. Hwang, and Y.-C. Chiou. Lapping of ultra-precision ball surfaces. Part I. Concentric V-groove lapping system. <i>International Journal of Machine Tools and Manufacture</i>, 46(10):1146&ndash;1156, 2006. <a href="https://doi.org/10.1016/j.ijmachtools.2005.08.003">DOI</a></li>
+      <li id="ref-liu2024">S. Liu, Z. Ren, S. Gupta, and S. Wang. PhysGen: Rigid-body physics-grounded image-to-video generation. <i>ECCV</i>, 2024. <a href="https://arxiv.org/abs/2409.18964">arXiv</a></li>
+      <li id="ref-montanaro2024">A. Montanaro, L. Savant Aira, E. Aiello, D. Valsesia, and E. Magli. MotionCraft: Physics-based zero-shot video generation. <i>NeurIPS</i>, 2024. <a href="https://arxiv.org/abs/2405.13557">arXiv</a></li>
+      <li id="ref-song2021">J. Song, C. Meng, and S. Ermon. Denoising diffusion implicit models. <i>ICLR</i>, 2021. <a href="https://openreview.net/forum?id=St1giarCHLP">OpenReview</a></li>
+      <li id="ref-tancik2020">M. Tancik, P. P. Srinivasan, B. Mildenhall, et al. Fourier features let networks learn high frequency functions in low dimensional domains. <i>NeurIPS</i>, 2020. <a href="https://arxiv.org/abs/2006.10739">arXiv</a></li>
+      <li id="ref-tiwari2025">A. Tiwari, S. Jin, S. Galla, et al. Precision polishing of ablator capsules via in situ process monitoring and machine learning&ndash;based optimization. <i>Fusion Science and Technology</i>, 81(3):219&ndash;231, 2025. <a href="https://doi.org/10.1080/15361055.2024.2385224">DOI</a></li>
+      <li id="ref-ye2023">H. Ye, J. Zhang, S. Liu, X. Han, and W. Yang. IP-Adapter: Text compatible image prompt adapter for text-to-image diffusion models. <i>arXiv:2308.06721</i>, 2023. <a href="https://arxiv.org/abs/2308.06721">arXiv</a></li>
+      <li id="ref-zhang2023">L. Zhang, A. Rao, and M. Agrawala. Adding conditional control to text-to-image diffusion models. <i>ICCV</i>, 2023. <a href="https://arxiv.org/abs/2302.05543">arXiv</a></li>
+      <li id="ref-zhang2022">Y. Zhang, P. Sun, Y. Jiang, et al. ByteTrack: Multi-object tracking by associating every detection box. <i>ECCV</i>, 2022. <a href="https://arxiv.org/abs/2110.06864">arXiv</a></li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ BIBTEX ============ -->
-<section id="bibtex" class="section alt">
+<section id="bibtex" class="section">
   <div class="section-inner narrow">
     <h2 class="reveal">BibTeX</h2>
     <div class="bib-wrap reveal">
@@ -571,6 +598,6 @@
   26-ERD-007.</p>
 </footer>
 
-<script src="script.js?v=20261208"></script>
+<script src="script.js?v=20261208b"></script>
 </body>
 </html>

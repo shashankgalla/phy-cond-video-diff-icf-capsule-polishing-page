@@ -762,3 +762,21 @@ figcaption {
 .phys-card h4 { margin: .1rem 0 .3rem; font-size: 1.08rem; font-family: "Noto Sans", sans-serif; font-weight: 700; }
 .phys-card p { margin: 0; color: var(--ink); font-size: .95rem; }
 @media (max-width: 760px) { .phys-grid { grid-template-columns: 1fr; } }
+
+/* ---------- references ---------- */
+a.cite { color: var(--cite); text-decoration: none; }
+a.cite:hover { text-decoration: underline; }
+.refs-list { margin: 0; padding-left: 1.6rem; font-size: .92rem; line-height: 1.55; color: var(--ink); }
+.refs-list li { margin: 0 0 .55rem; padding-left: .2rem; scroll-margin-top: 90px; border-radius: 4px; }
+.refs-list li:target { background: #fbeaea; outline: 2px solid #fbeaea; }
+.refs-list a { color: var(--maroon); font-weight: 600; white-space: nowrap; }
+
+/* ---------- phone nav: one swipeable row ---------- */
+@media (max-width: 640px) {
+  .topnav-inner { padding: .5rem 1rem; gap: .25rem; }
+  .brand { font-size: .85rem; }
+  .topnav-links { flex-wrap: nowrap; overflow-x: auto; gap: 1rem; width: 100%; padding-bottom: 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .topnav-links::-webkit-scrollbar { display: none; }
+  .topnav-links a { white-space: nowrap; font-size: .85rem; }
+}
