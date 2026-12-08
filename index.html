@@ -73,7 +73,7 @@
 <!-- ============ NAV ============ -->
 <nav class="topnav">
   <div class="topnav-inner">
-    <span class="brand">ICF Capsule Polishing Surrogate</span>
+    <span class="brand">Video Generation Model for ICF Capsule Polishing</span>
     <div class="topnav-links">
       <a href="#abstract">Abstract</a>
       <a href="#motivation">Motivation</a>
@@ -106,9 +106,9 @@
     <div class="venue">NeurIPS 2026</div>
 
     <div class="cta-row">
-      <span class="btn btn-disabled" title="Paper link will be added on release">
-        <svg aria-hidden="true"><use href="#i-doc"/></svg> Paper (coming soon)
-      </span>
+      <a class="btn" href="https://openreview.net/pdf?id=rDsuTZxMP3">
+        <svg aria-hidden="true"><use href="#i-doc"/></svg> Paper
+      </a>
       <a class="btn" href="https://github.com/shashankgalla/phy-cond-video-diff-icf-capsule-polishing">
         <svg aria-hidden="true"><use href="#i-code"/></svg> Code
       </a>
@@ -125,7 +125,7 @@
     <video class="hero-video" autoplay loop muted playsinline poster="">
       <source src="assets/video/hero_real_footage.mp4" type="video/mp4">
     </video>
-    <div class="hero-video-caption">Raw overhead footage of the real polishing process, the only instrumentation available.</div>
+    <div class="hero-video-caption">Raw overhead footage of the real polishing process.</div>
   </div>
 </header>
 
@@ -133,10 +133,10 @@
 <div class="tldr-wrap" id="tldr">
   <div class="tldr">
     <div class="tldr-tab">TL;DR</div>
-    <p>A recipe for <b>controllable polishing-process video</b>: Fourier physics tokens and two kinematic losses
-    steer a video diffusion model with <b>no simulator or PDE</b>, and a tracking protocol <b>checks the generated
-    motion for kinematic consistency</b>. Such surrogates could support <b>anomaly detection and process
-    understanding</b>.</p>
+    <p>A recipe for <b>controllable polishing-process video</b>: <b>Physics conditioning</b> (Fourier scalar
+    conditioning plus two kinematic losses) steers a video diffusion model with <b>no calibrated simulator or PDE</b>, and a
+    tracking protocol <b>checks the generated motion for kinematic consistency</b>. Such surrogates could support
+    <b>anomaly detection and process understanding</b>.</p>
   </div>
 </div>
 
@@ -186,17 +186,17 @@
           how much of that motion comes from sliding versus rolling contact.
         </p>
         <p>
-          Routine instrumentation is a single top&#8209;down video stream. <i>&omega;<sub>c</sub></i> can be recovered
+          The process is recorded by a single top&#8209;down camera. <i>&omega;<sub>c</sub></i> can be recovered
           from that video by tracking the capsule; <i>S<sub>C</sub></i> cannot, since the overhead view exposes
           circulation, not the tangential velocity at the shell&#8209;pad interface. No calibrated simulator exists
-          for this real footage. We therefore ask: given a reference frame and a requested
+          for this real footage. We therefore ask: Given a reference frame and a requested
           (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>), can a video diffusion model generate a plausible clip,
           and can we tell whether it listened to the physics?
         </p>
       </div>
       <figure>
         <img src="assets/img/polishing_schematics_v3.png" alt="V-groove lapping geometry showing ball circulation speed, self-spin, and contact points" loading="lazy">
-        <figcaption>Lee et al.&rsquo;s concentric V&#8209;groove kinematic model: the geometry our conditioning and evaluation are both built on.</figcaption>
+        <figcaption>Lee et al.&rsquo;s concentric V&#8209;groove kinematic model: The geometry our conditioning and evaluation are both built on.</figcaption>
       </figure>
     </div>
 
@@ -235,7 +235,7 @@
         </div>
       </div>
     </div>
-    <div class="need">Need: video surrogates that follow and control the physics, using only video and a scalar kinematic model</div>
+    <div class="need">Need: Controllable video surrogates that follow the kinematics, using only video and a scalar kinematic model</div>
   </div>
 </section>
 
@@ -250,23 +250,25 @@
       <article class="card contrib-card t-blue">
         <div class="contrib-head">
           <span class="icon-disc solid"><svg aria-hidden="true"><use href="#i-wave"/></svg></span>
-          <div><span class="contrib-num">CONTRIBUTION (i)</span><h3>Kinematic supervision</h3></div>
+          <div><span class="contrib-num">CONTRIBUTION (i)</span><h3>Physics conditioning</h3></div>
         </div>
-        <p>Fourier tokens for (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>) condition a frozen, LoRA&#8209;adapted
-        SVD&#8209;xt, and two latent losses follow the analytical speed and slip relations. No calibrated simulator or
-        dense motion labels are needed.</p>
+        <p>Physics enters a frozen, LoRA&#8209;adapted SVD&#8209;xt in two ways: <b>(1) Fourier scalar
+        conditioning</b> of (<i>&omega;<sub>p</sub></i>, <i>S<sub>C</sub></i>) in cross&#8209;attention, and
+        <b>(2) kinematic losses</b> that tie latent motion to the analytical speed and slip relations. No calibrated
+        simulator or dense motion labels are needed.</p>
         <div class="contrib-visual">
-          <div class="flow" aria-label="Operating scalars feed Fourier tokens into SVD-xt with LoRA, supervised by L_dyn and L_ratio">
+          <div class="flow" aria-label="(1) Operating scalars become Fourier tokens for SVD-xt with LoRA; (2) L_dyn and L_ratio supervise its latent motion">
             <div class="flow-col">
               <span class="chip math t-blue"><span>&omega;<sub>p</sub></span></span>
               <span class="chip math t-orange"><span>S<sub>C</sub></span></span>
             </div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
-            <div class="flow-col fill"><span class="chip plain"><span>Fourier<br>tokens</span></span></div>
+            <div class="flow-col fill"><span class="chip plain badge-host"><span class="num-badge">1</span><span>Fourier<br>tokens</span></span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
             <div class="flow-col grow">
               <span class="chip t-purple"><span>SVD&#8209;xt + LoRA</span></span>
-              <div class="flow-row">
+              <div class="flow-row badge-host">
+                <span class="num-badge">2</span>
                 <span class="chip math t-blue"><span>L<sub>dyn</sub></span></span>
                 <span class="chip math t-orange"><span>L<sub>ratio</sub></span></span>
               </div>
@@ -319,10 +321,29 @@
 <section id="method" class="section alt">
   <div class="section-inner">
     <h2 class="reveal">Method</h2>
-    <p>
-      Fourier physics tokens steer a frozen video model through LoRA&#8209;adapted cross&#8209;attention, and two
-      kinematic losses supervise its latent motion. Step through the diagram stage by stage.
-    </p>
+    <p class="lead">Physics conditioning injects the operating physics into a frozen video diffusion model in two ways.</p>
+    <div class="phys-grid">
+      <div class="card phys-card t-maroon">
+        <span class="num-badge big">1</span>
+        <div>
+          <h4>Fourier scalar conditioning</h4>
+          <p>The polishing speed <i>&omega;<sub>p</sub></i> and slip ratio <i>S<sub>C</sub></i> are Fourier&#8209;encoded,
+          projected by small MLPs into physics tokens, and injected into every cross&#8209;attention layer of the frozen
+          SVD&#8209;xt, which is adapted with LoRA. This tells the model <i>which</i> operating condition to generate.</p>
+        </div>
+      </div>
+      <div class="card phys-card t-maroon">
+        <span class="num-badge big">2</span>
+        <div>
+          <h4>Kinematic losses</h4>
+          <p>During training, <i>L</i><sub>dyn</sub> ranks latent frame&#8209;difference motion by the analytical sliding
+          speed <i>V</i><sub>eff</sub>, and <i>L</i><sub>ratio</sub> matches it to the slip target
+          <i>R<sub>T</sub></i>(<i>S<sub>C</sub></i>) within each RPM. This makes the generated motion <i>follow</i> the
+          kinematics.</p>
+        </div>
+      </div>
+    </div>
+    <p>Step through the diagram stage by stage.</p>
     <div class="stepper reveal" id="method-stepper"
          data-steps='[33,74,100,100]'
          data-band='78.3'
@@ -357,7 +378,7 @@
         <p class="fact">Linear in &omega;<sub>p</sub> at fixed slip</p>
         <span class="down" aria-hidden="true">&#8595;</span>
         <img class="eq" width="370" src="assets/img/eq/eq_ldyn.png" alt="L_dyn equals minus the correlation between V_eff and D_lat over the batch">
-        <p>Faster kinematics should look faster: rank latent motion by <i>V</i><sub>eff</sub> across the batch.</p>
+        <p>Faster kinematics should look faster: Rank latent motion by <i>V</i><sub>eff</sub> across the batch.</p>
       </div>
       <div class="card loss-card t-orange">
         <h4>Slip target &rarr; ratio loss</h4>
@@ -429,11 +450,11 @@
       <summary>Show all 30 frames per speed (full clips, both regimes)</summary>
       <figure>
         <img src="assets/img/qual_frames_real.jpg" alt="All 30 generated frames at each real-regime speed" loading="lazy">
-        <figcaption>Real regime: every frame of the generated clip at each speed, read left to right then top to bottom.</figcaption>
+        <figcaption>Real regime: Every frame of the generated clip at each speed, read left to right then top to bottom.</figcaption>
       </figure>
       <figure>
         <img src="assets/img/qual_frames_synthetic.jpg" alt="All 30 generated frames at each synthetic-regime speed" loading="lazy">
-        <figcaption>Synthetic regime (S<sub>C</sub>&nbsp;=&nbsp;0.50): every frame of the generated clip at each speed.</figcaption>
+        <figcaption>Synthetic regime (S<sub>C</sub>&nbsp;=&nbsp;0.50): Every frame of the generated clip at each speed.</figcaption>
       </figure>
     </details>
   </div>
@@ -473,7 +494,7 @@
     </div>
     <p class="footer-note">
       Rendering, split construction, and integrity checks for the synthetic slip-sweep regime are released
-      separately: <a href="https://github.com/shashankgalla/icf-capsule-polishing-synthetic-data-tools">synthetic data tooling repo</a>.
+      separately: <a href="https://github.com/shashankgalla/icf-capsule-polishing-synthetic-data-tools">Synthetic data tooling repo</a>.
     </p>
   </div>
 </section>
@@ -507,13 +528,15 @@
     <h2 class="reveal">BibTeX</h2>
     <div class="bib-wrap reveal">
       <button type="button" class="copy-btn" id="copy-bibtex">Copy</button>
-      <pre class="bibtex-block"><code id="bibtex-code">@inproceedings{galla2026physdiffpolish,
+      <pre class="bibtex-block"><code id="bibtex-code">@inproceedings{galla2026physicsconditioned,
   title     = {Physics-Conditioned Video Diffusion with Kinematic Priors
                for Fusion Capsule Polishing},
   author    = {Galla, Shashank and Hanchate, Abhishek and Biener, Monika
                and Bhandarkar, Suhas and Bukkapatnam, Satish},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  year      = {2026}
+  booktitle = {The Fortieth Annual Conference on Neural Information
+               Processing Systems},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=rDsuTZxMP3}
 }</code></pre>
     </div>
   </div>
@@ -529,7 +552,6 @@
   <p>This work was performed under the auspices of the U.S. Department of Energy by Lawrence Livermore National
   Laboratory under contract DE-AC52-07NA27344 and by the LLNL LDRD program under Project Numbers 23-ERD-014 and
   26-ERD-007.</p>
-  <p>Paper link will be added on release.</p>
 </footer>
 
 <script src="script.js"></script>

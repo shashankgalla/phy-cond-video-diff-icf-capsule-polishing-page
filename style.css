@@ -328,6 +328,7 @@ figcaption {
 .t-orange { --fill: var(--orange-fill); --disc: var(--orange-disc); --line: var(--orange-line); --dark: var(--orange); }
 .t-green  { --fill: var(--green-fill);  --disc: var(--green-disc);  --line: var(--green-line);  --dark: var(--green); }
 .t-purple { --fill: var(--purple-fill); --disc: var(--purple-disc); --line: var(--purple-line); --dark: var(--purple); }
+.t-maroon { --fill: var(--maroon-soft); --disc: #ebd6d6; --line: #a05a5a; --dark: var(--maroon); }
 .t-red    { --fill: var(--red-fill);    --disc: var(--red-disc);    --line: var(--red-line);    --dark: var(--red); }
 .card h3, .card h4 { color: var(--dark, var(--ink)); }
 
@@ -714,3 +715,28 @@ figcaption {
 @media (max-width: 640px) {
   .bibtex-block { padding-top: 2.6rem; }
 }
+
+/* numbered badges: (1) Fourier scalar conditioning, (2) kinematic losses */
+.num-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font: 800 .75rem/1 "Noto Sans", sans-serif;
+  border: 2px solid #fff;
+  flex: none;
+}
+.badge-host { position: relative; }
+.badge-host > .num-badge { position: absolute; top: -.55rem; left: -.55rem; z-index: 1; }
+.flow-row.badge-host > .num-badge { left: -.25rem; top: -.6rem; }
+.num-badge.big { width: 2.3rem; height: 2.3rem; font-size: 1.05rem; background: var(--maroon); border: 0; }
+
+/* physics conditioning: the two ways physics enters the model */
+.phys-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; margin: .4rem 0 .6rem; }
+.phys-card { display: flex; gap: .9rem; align-items: flex-start; }
+.phys-card h4 { margin: .1rem 0 .3rem; font-size: 1.08rem; font-family: "Noto Sans", sans-serif; font-weight: 700; }
+.phys-card p { margin: 0; color: var(--ink); font-size: .95rem; }
+@media (max-width: 760px) { .phys-grid { grid-template-columns: 1fr; } }
